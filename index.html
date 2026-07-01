@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aysén Vivo | Experiencias Turísticas Sostenibles</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header__marca">
+      <svg class="header__logo" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 19 9 8l4 7 2-4 6 8H3z"/>
+      </svg>
+      <h1 class="header__titulo">Aysén Vivo</h1>
+    </div>
+    <p class="header__eslogan">Experiencias Turísticas Sostenibles · Patagonia, Región de Aysén</p>
+  </header>
+
+  <nav class="nav" aria-label="Navegación principal">
+    <a href="#catalogo">Experiencias</a>
+    <a href="#reserva">Reservar</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <main>
+
+    <section id="catalogo" class="catalogo" aria-labelledby="catalogo-titulo">
+      <h2 id="catalogo-titulo">Nuestras experiencias</h2>
+      <p class="catalogo__intro">
+        Descubre turismo de bajo impacto en Coyhaique, Puerto Aysén, Chile Chico, Caleta Tortel y Cochrane.
+        Cada experiencia tiene cupos limitados para proteger nuestro territorio.
+      </p>
+
+      <div class="filtros" role="group" aria-label="Filtrar experiencias por categoría">
+        <button type="button" class="filtro-btn activo" data-categoria="Todos">Todos</button>
+        <button type="button" class="filtro-btn" data-categoria="Navegación">Navegación</button>
+        <button type="button" class="filtro-btn" data-categoria="Trekking">Trekking</button>
+        <button type="button" class="filtro-btn" data-categoria="Pesca">Pesca</button>
+        <button type="button" class="filtro-btn" data-categoria="Cultura">Cultura</button>
+      </div>
+
+      <div id="contenedor-experiencias" class="tarjetas" aria-live="polite">
+        <!-- aca se pintan las tarjetas, las arma el script.js -->
+      </div>
+    </section>
+
+    <section id="reserva" class="reserva" aria-labelledby="reserva-titulo">
+      <h2 id="reserva-titulo">Reserva tu experiencia</h2>
+
+      <form id="form-reserva" class="form-reserva" novalidate>
+
+        <div class="campo">
+          <label for="nombre">Nombre completo</label>
+          <input type="text" id="nombre" name="nombre" autocomplete="name">
+          <span class="error" id="error-nombre"></span>
+        </div>
+
+        <div class="campo">
+          <label for="email">Correo electrónico</label>
+          <input type="text" id="email" name="email" autocomplete="email">
+          <span class="error" id="error-email"></span>
+        </div>
+
+        <div class="campo">
+          <label for="experiencia">Experiencia</label>
+          <select id="experiencia" name="experiencia">
+            <option value="">Selecciona una experiencia</option>
+            <!-- las opciones se llenan solas desde el script -->
+          </select>
+          <span class="error" id="error-experiencia"></span>
+        </div>
+
+        <div class="campo">
+          <label for="personas">Número de personas</label>
+          <input type="number" id="personas" name="personas" min="1">
+          <span class="error" id="error-personas"></span>
+        </div>
+
+        <div class="campo">
+          <label for="fecha">Fecha de la visita</label>
+          <input type="date" id="fecha" name="fecha">
+          <span class="error" id="error-fecha"></span>
+        </div>
+
+        <button type="submit" class="btn-enviar">Confirmar reserva</button>
+
+        <p id="mensaje-exito" class="mensaje-exito" role="status"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer id="contacto" class="footer">
+    <p>Aysén Vivo · Turismo sostenible en la Patagonia Chilena</p>
+    <p>Coyhaique · Puerto Aysén · Chile Chico · Caleta Tortel · Cochrane</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
